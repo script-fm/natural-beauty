@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Beauty 2026 — CRM-аналитический отчёт</title>
+  <style>
+    /* ======================================== */
+    /* GLOBAL STYLES - Pink / Beauty Theme     */
+    /* ======================================== */
+
+    :root {
+      --primary: #9b2948;
+      --primary-light: #c96585;
+      --primary-dark: #7a1f38;
+      --bg: #fdf6f8;
+      --card-bg: #ffffff;
+      --text: #333333;
+      --text-light: #666666;
+      --border: #f0d4dc;
+      --green: #28a745;
+      --blue: #17a2b8;
+      --gold: #ffc107;
+      --note-bg: #fff9e6;
+      --note-border: #ffc107;
+      --comment-bg: #fdf0f4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 30px;
+    }
+
+    /* --- HEADER --- */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      font-size: 2.2em;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .header .subtitle {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    /* --- NAVIGATION --- */
+    .nav {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(155,41,72,0.08);
+    }
+    .nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95em;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* --- SECTIONS --- */
+    section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 12px rgba(155,41,72,0.06);
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      color: var(--primary);
+      font-size: 1.6em;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--primary-light);
+    }
+    section h3 {
+      color: var(--primary-dark);
+      font-size: 1.2em;
+      margin: 25px 0 15px;
+    }
+    section h4 {
+      color: var(--primary);
+      font-size: 1.05em;
+      margin: 15px 0 10px;
+    }
+
+    /* --- STAT CARDS --- */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      min-width: 160px;
+      flex: 1;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(155,41,72,0.12);
+    }
+    .stat-card .num {
+      font-size: 1.8em;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-card .label {
+      font-size: 0.85em;
+      color: var(--text-light);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* --- TABLES --- */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+    thead {
+      background: var(--primary);
+      color: white;
+    }
+    thead th {
+      padding: 12px 10px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.88em;
+    }
+    tbody tr {
+      border-bottom: 1px solid #f0e0e6;
+    }
+    tbody tr:hover {
+      background: #fdf0f4;
+    }
+    tbody td {
+      padding: 10px 10px;
+      vertical-align: top;
+    }
+    .num-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .email-cell {
+      font-size: 0.85em;
+      color: var(--text-light);
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* --- BADGES --- */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: white;
+      background: #999;
+    }
+    .badge-vip { background: var(--primary); }
+    .badge-pro { background: var(--green); }
+    .badge-express { background: var(--blue); }
+    .type-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82em;
+      font-weight: 500;
+      background: #f5e6eb;
+      color: var(--primary-dark);
+    }
+
+    /* --- STARS --- */
+    .stars {
+      color: var(--gold);
+      font-size: 1.1em;
+      letter-spacing: 1px;
+    }
+
+    /* --- NOTE BOXES --- */
+    .note {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 15px 0;
+      font-size: 0.9em;
+      color: #665500;
+      line-height: 1.5;
+    }
+
+    /* --- FILTER BAR --- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .filter-label {
+      font-weight: 600;
+      font-size: 0.9em;
+      color: var(--text-light);
+      margin-right: 4px;
+    }
+    .filter-btn, .filter-btn-tariff {
+      padding: 5px 14px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      color: var(--text);
+      font-size: 0.82em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn-tariff:hover {
+      border-color: var(--primary-light);
+      background: #fdf0f4;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .filter-btn-tariff.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+    .filter-count {
+      font-size: 0.88em;
+      color: var(--text-light);
+      margin: 6px 0 10px;
+      font-weight: 500;
+    }
+
+    /* --- COMMENT BOXES --- */
+    .comment-row td {
+      padding: 0 10px 14px 10px !important;
+      border-bottom: 2px solid var(--border);
+    }
+    .comment-row:hover {
+      background: transparent !important;
+    }
+    .comment-box {
+      background: var(--comment-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      font-size: 0.88em;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* --- FUNNEL --- */
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 25px 0;
+    }
+    .funnel-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95em;
+      min-width: 200px;
+      transition: transform 0.2s;
+    }
+    .funnel-step:hover {
+      transform: scaleX(1.02);
+    }
+    .funnel-label { flex: 1; }
+    .funnel-count {
+      font-size: 1.4em;
+      font-weight: 800;
+      margin-left: 20px;
+    }
+
+    /* --- INSIGHT CARDS --- */
+    .insight-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .insight-card {
+      display: flex;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: box-shadow 0.2s;
+    }
+    .insight-card:hover {
+      box-shadow: 0 4px 16px rgba(155,41,72,0.1);
+    }
+    .insight-num {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      font-weight: 800;
+    }
+    .insight-body {
+      flex: 1;
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    /* --- SEGMENT RECS --- */
+    .segment-rec {
+      background: #fdf8f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .segment-rec h4 {
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .segment-rec ul {
+      margin-left: 20px;
+    }
+    .segment-rec li {
+      margin-bottom: 6px;
+      font-size: 0.93em;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-light);
+      font-size: 0.85em;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .container { padding: 10px 12px; }
+      section { padding: 18px; }
+      .stat-card { min-width: 120px; }
+      .header h1 { font-size: 1.5em; }
+      table { font-size: 0.8em; }
+    }
+
+    /* --- PRINT --- */
+    @media print {
+      body { background: white; }
+      .nav { display: none; }
+      section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+      .header { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Natural Beauty 2026 — CRM-аналитический отчёт</h1>
+    <div class="subtitle">Комплексный анализ 58 покупателей | Дата отчёта: 26.02.2026</div>
+  </div>
+
+  <div class="container">
+    <nav class="nav">
+      <a href="#overview">1. Обзор</a>
+      <a href="#behavioral">2. Поведенческий анализ</a>
+      <a href="#funnel">3. Воронка продаж</a>
+      <a href="#tariffs">4. Тарифы и LTV</a>
+      <a href="#patterns">5. Паттерны</a>
+      <a href="#conclusions">6. Выводы</a>
+    </nav>
+
+    
+  <section id="overview">
+    <h2>1. Обзор ключевых метрик</h2>
+    <div class="note">
+      <strong>Примечание:</strong> Данные основаны на экспорте 58 профилей покупателей Natural Beauty 2026 и 3 880 связанных заказов.
+      LTV рассчитан как сумма поля &laquo;Pl&#259;tit&raquo; по заказам со статусом &laquo;Finalizat&raquo;, Gratuit=&laquo;Nu&raquo; и Pl&#259;tit&gt;0.
+      Поле &laquo;Costul, EUR&raquo; является накопительным и не используется для расчёта LTV.
+      Дата отчёта: 26.02.2026.
+    </div>
+    <div class="cards">
+      <div class="stat-card">
+        <div class="num">58</div>
+        <div class="label">Покупателей NB 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">37 793,74€</div>
+        <div class="label">Общий LTV</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">651,62€</div>
+        <div class="label">Средний LTV</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">478,49€</div>
+        <div class="label">Медианный LTV</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">53</div>
+        <div class="label">Тариф PRO</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">2</div>
+        <div class="label">Тариф Express</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">3</div>
+        <div class="label">Тариф VIP (всего)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">55</div>
+        <div class="label">WL (16.12)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">54</div>
+        <div class="label">Были на вебинаре</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">41</div>
+        <div class="label">NB Live</div>
+      </div>
+    </div>
+  </section>
+    
+  <section id="behavioral">
+    <h2>2. Поведенческий анализ покупателей</h2>
+    <div class="note">
+      <strong>Примечание к методологии:</strong> Таблица отсортирована по LTV (убывание).
+      Поведенческий тип определяется по LTV: VIP-клиент (≥1500€), Лояльный (800–1500€),
+      Активный (400–800€), Развивающийся (150–400€), Новичок (&lt;150€).
+      Суффикс &laquo;Мультипокупатель&raquo; добавляется при ≥10 оплаченных заказах,
+      &laquo;Anti-Age энтузиаст&raquo; — при ≥3 уникальных Anti-Age продуктах.
+      Под каждой строкой приведён индивидуальный комментарий (3–7 предложений).
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Фильтр по типу:</span>
+      <button class="filter-btn active" data-filter="all">Все (58)</button>
+      <button class="filter-btn" data-filter="VIP-клиент">VIP-клиент (7)</button><button class="filter-btn" data-filter="Лояльный клиент">Лояльный клиент (11)</button><button class="filter-btn" data-filter="Активный клиент">Активный клиент (16)</button><button class="filter-btn" data-filter="Развивающийся">Развивающийся (12)</button><button class="filter-btn" data-filter="Новичок">Новичок (12)</button>
+      <button class="filter-btn" data-filter="multi">Мультипокупатель (7)</button>
+      <button class="filter-btn" data-filter="antiage">Anti-Age энтуз. (49)</button>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">По тарифу:</span>
+      <button class="filter-btn-tariff active" data-tfilter="all">Все</button>
+      <button class="filter-btn-tariff" data-tfilter="PRO">PRO (53)</button><button class="filter-btn-tariff" data-tfilter="Express">Express (2)</button><button class="filter-btn-tariff" data-tfilter="VIP рассрочка 2">VIP рассрочка 2 (1)</button><button class="filter-btn-tariff" data-tfilter="VIP рассрочка 3">VIP рассрочка 3 (2)</button>
+    </div>
+    <div id="filter-count" class="filter-count">Показано: 58 из 58</div>
+
+    <div class="table-wrap">
+      <table id="behavioral-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Страна</th>
+            <th>Тариф NB</th>
+            <th>LTV (€)</th>
+            <th>Оплач.</th>
+            <th>Всего</th>
+            <th>WL</th>
+            <th>Веб.</th>
+            <th>Поведенческий тип</th>
+            <th>Активность</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>1</td>
+      <td>Nina Gidei</td>
+      <td class="email-cell">gidei.nina80@gmail.com</td>
+      <td>Великобритания</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">2 406,99€</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell">142</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>23</b> платных заказов на <b>2 406,99€</b>.<br>До 2025: 12 платных покупок на 1 540€ (2023, 2024).<br><b>2025 год</b> — 10 платн. на 798€:<br>&nbsp;&nbsp;• Abonament 9 luni Complex - Achitare în 2 rate (Rata nr.2) — 90€ (8 января 2025)<br>&nbsp;&nbsp;• Postură și Abdomen 2025 - Pro — 99€ (13 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 30€ (4 апреля 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Bikini Body 2025» - upgrade PRO — 30€ (30 мая 2025)<br>&nbsp;&nbsp;• Abonament- Lifetime UNLIMITED 3 rate — 120€ (31 июля 2025)<br>&nbsp;&nbsp;• Abonament- Lifetime UNLIMITED 3 rate — 120€ (26 августа 2025)<br>&nbsp;&nbsp;• Abonament- Lifetime UNLIMITED 3 rate — 120€ (31 августа 2025)<br>&nbsp;&nbsp;• Abonament- Lifetime UNLIMITED 3 rate — 80€ (17 сентября 2025)<br>&nbsp;&nbsp;• Webinar – Cum scapi de celulită în condiții de casă (05.11) - VIP — 10€ (3 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Metabolic Detox - Pachet Start - 2026 — 69€ (24 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (10 уник. продуктов).<br>В 2025: очень активна на бесплатных (42 регистраций).<br>Имеет абонемент (<b>12 luni la Lifetime</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>2</td>
+      <td>Gina Gina Dragomanu</td>
+      <td class="email-cell">ginadragomanu@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">2 093,00€</td>
+      <td class="num-cell">15</td>
+      <td class="num-cell">288</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>15</b> платных заказов на <b>2 093,00€</b>.<br>До 2025: 12 платных покупок на 1 954€ (2022, 2023, 2024).<br><b>2025 год</b> — 3 платн. на 139€:<br>&nbsp;&nbsp;• [PDF] 10 idei de mic dejun sănătos și nutritiv — 10€ (16 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 30€ (1 апреля 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (24 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (10 уник. продуктов).<br>Провал в активности ~<b>13 мес.</b><br>В 2025: очень активна на бесплатных (79 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>3</td>
+      <td>Inga Inga</td>
+      <td class="email-cell">ingamoraru30@gmail.com</td>
+      <td>Молдова</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 955,00€</td>
+      <td class="num-cell">10</td>
+      <td class="num-cell">106</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>10</b> платных заказов на <b>1 955,00€</b>.<br>До 2025: 8 платных покупок на 1 557€ (2020, 2021, 2022, 2023, 2024).<br><b>2025 год</b> — 2 платн. на 398€:<br>&nbsp;&nbsp;• Abonament - Lifetime UNLIMITED — 299€ (29 августа 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (23 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (8 уник. продуктов).<br>Провал в активности ~<b>19 мес.</b><br>В 2025: очень активна на бесплатных (25 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>4</td>
+      <td>Roxana Roxana Croitoru</td>
+      <td class="email-cell">roxy71c@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 701,98€</td>
+      <td class="num-cell">19</td>
+      <td class="num-cell">98</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>19</b> платных заказов на <b>1 701,98€</b>.<br>До 2025: 11 платных покупок на 837€ (2021, 2024).<br><b>2025 год</b> — 8 платн. на 865€:<br>&nbsp;&nbsp;• Beauty Lab  - Acces Lifetime — 219€ (31 января 2025)<br>&nbsp;&nbsp;• Metabolic Detox - Pachet Start - 10 februarie — 69€ (4 февраля 2025)<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (18 февраля 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 30€ (27 марта 2025)<br>&nbsp;&nbsp;• 7 zile - 7 minute cu Fitness Mama (Tarif VIP) - 9.99 — 10€ (17 апреля 2025)<br>&nbsp;&nbsp;• Abonament 6 luni Premium (Сadou cursul pro) — 149€ (29 мая 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (18 декабря 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (8 уник. продуктов).<br>Провал в активности ~<b>29 мес.</b><br>В 2025: очень активна на бесплатных (28 регистраций).<br>Имеет абонемент (<b>Curs Sezonier la 6 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="Express" data-multi="0" data-antiage="1">
+      <td>5</td>
+      <td>Ana Mercioiu</td>
+      <td class="email-cell">mervik2009@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-express">Express</span></td>
+      <td class="num-cell">1 649,99€</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">119</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="Express" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>7</b> платных заказов на <b>1 649,99€</b>.<br>До 2025: 6 платных покупок на 1 591€ (2021, 2022, 2023, 2024).<br><b>2025 год</b> — 1 платн. на 59€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - Express — 59€ (18 декабря 2025)<br><b>Тариф NB 2026: Express (59€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (7 уник. продуктов).<br>Провал в активности ~<b>16 мес.</b><br>В 2025: очень активна на бесплатных (30 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>6</td>
+      <td>Daniela Plescan</td>
+      <td class="email-cell">danutza3@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 598,00€</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">68</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>4</b> платных заказов на <b>1 598,00€</b>.<br><b>2025 год</b> — 4 платн. на 1 598€:<br>&nbsp;&nbsp;• Abonament START Lifetime — 199€ (7 июня 2025)<br>&nbsp;&nbsp;• Abonament - 12 luni UNLIMITED — 299€ (3 августа 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Prelungire - Abonament Unlimited - Lifetime — 1 001€ (29 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>В 2025: очень активна на бесплатных (44 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="VIP-клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>7</td>
+      <td>Loredana Loredana</td>
+      <td class="email-cell">dany.lory@yahoo.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 543,00€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">108</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">VIP-клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★★</span></td>
+    </tr>
+    <tr class="comment-row" data-type="VIP-клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>8</b> платных заказов на <b>1 543,00€</b>.<br>До 2025: 6 платных покупок на 1 165€ (2020, 2021, 2022, 2023, 2024).<br><b>2025 год</b> — 1 платн. на 279€:<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (2 сентября 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (6 уник. продуктов).<br>Провал в активности ~<b>14 мес.</b><br>В 2025: очень активна на бесплатных (20 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>8</td>
+      <td>Cerasela Lung</td>
+      <td class="email-cell">stella963@hotmail.it</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 438,99€</td>
+      <td class="num-cell">10</td>
+      <td class="num-cell">141</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>10</b> платных заказов на <b>1 438,99€</b>.<br>До 2025: 7 платных покупок на 1 031€ (2023, 2024).<br><b>2025 год</b> — 2 платн. на 309€:<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 30€ (9 апреля 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (3 сентября 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (11 уник. продуктов).<br>Провал в активности ~<b>6 мес.</b><br>В 2025: очень активна на бесплатных (36 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="VIP рассрочка 3" data-multi="1" data-antiage="1">
+      <td>9</td>
+      <td>Maria Nica</td>
+      <td class="email-cell">mariaclaudia.nica@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-vip">VIP рассрочка 3</span></td>
+      <td class="num-cell">1 346,92€</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell">66</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="VIP рассрочка 3" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>16</b> платных заказов на <b>1 346,92€</b>.<br>До 2025: 2 платных покупок на 329€ (2024).<br><b>2025 год</b> — 10 платн. на 648€:<br>&nbsp;&nbsp;• Metabolic Detox - Pachet Optim - 10 februarie — 99€ (7 февраля 2025)<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (16 февраля 2025)<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (17 февраля 2025)<br>&nbsp;&nbsp;• 7 zile - 7 minute cu Fitness Mama (Tarif VIP) - 9.99 — 10€ (15 апреля 2025)<br>&nbsp;&nbsp;• Live &quot;Redescoperă frumusețea și vitalitatea la orice vârstă&quot; — 10€ (26 августа 2025)<br>&nbsp;&nbsp;• Curs «Renașterea 35+» - PRO  2 rate — 105€ (26 августа 2025)<br>&nbsp;&nbsp;• Curs «Renașterea 35+» - PRO  2 rate — 105€ (29 сентября 2025)<br>&nbsp;&nbsp;• Webinar – Cum scapi de celulită în condiții de casă (05.11) - VIP — 10€ (5 ноября 2025)<br>&nbsp;&nbsp;• UNLIMITED - Curs &quot;Anticelulitic Booster 2.0&quot;  - Special Price — 279€ (5 ноября 2025)<br>&nbsp;&nbsp;• Sprint «Minus 3 kilograme în 7 zile» - 05.01 - VIP — 10€ (25 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Sprint de 5 zile • 26.01 • VIP — 10€ (25 января 2026)<br><b>Тариф NB 2026: VIP рассрочка 3 (175€×3)</b>.<br>Путь: <b>WL (16.12) → Веб 20.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>4 мес.</b><br>В 2025: очень активна на бесплатных (37 регистраций).<br>После NB: Waitlist – Postura 2026 • VIP.</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>10</td>
+      <td>Viorica Cernat</td>
+      <td class="email-cell">cernatvio@yahoo.com</td>
+      <td>Великобритания</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 138,00€</td>
+      <td class="num-cell">5</td>
+      <td class="num-cell">50</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>5</b> платных заказов на <b>1 138,00€</b>.<br><b>2025 год</b> — 4 платн. на 908€:<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED — 349€ (11 сентября 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Prelungire - Abonament Unlimited - Lifetime (achitare in 5 rate) — 230€ (26 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Prelungire - Abonament Unlimited - Lifetime (achitare in 5 rate) — 230€ (28 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Black Friday 2025 - Prelungire - Abonament Unlimited - Lifetime (achitare in 5 rate) — 230€ (30 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>В 2025: очень активна на бесплатных (29 регистраций).<br>Имеет абонемент (<b>Lunar la 12 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>11</td>
+      <td>Elena Luminița  Marinescu</td>
+      <td class="email-cell">ariane13nicole@gmail.com</td>
+      <td>Испания</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 085,00€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">48</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>8</b> платных заказов на <b>1 085,00€</b>.<br><b>2025 год</b> — 5 платн. на 686€:<br>&nbsp;&nbsp;• Anticelulitic Booster 2025 - VIP (achitare în 2 rate) — 110€ (3 апреля 2025)<br>&nbsp;&nbsp;• Anticelulitic Booster 2025 - VIP (achitare în 2 rate) — 110€ (3 мая 2025)<br>&nbsp;&nbsp;• Abonament 12 luni Premium (+2 luni, Сadou cursul  PRO) — 359€ (4 июня 2025)<br>&nbsp;&nbsp;• Abonament 7 zile — 18€ (9 июля 2025)<br>&nbsp;&nbsp;• Curs «Abdomen Plat 2025» - PRO — 89€ (4 августа 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Abonament UNLIMITED  - Metabolic Reset 2026 -  2 rate — 150€ (7 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (2 уник. продуктов).<br>Провал в активности ~<b>5 мес.</b><br>В 2025: очень активна на бесплатных (25 регистраций).<br>После NB: Abonament UNLIMITED  - Metabolic Reset 2026 -  2 rate.</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>12</td>
+      <td>Carmen Jacab-Anton Carmen</td>
+      <td class="email-cell">cami_anton@yahoo.com</td>
+      <td>Германия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 024,00€</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">66</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>7</b> платных заказов на <b>1 024,00€</b>.<br>До 2025: 3 платных покупок на 387€ (2023).<br><b>2025 год</b> — 3 платн. на 538€:<br>&nbsp;&nbsp;• Abonament 12 luni Premium - Achitare integrală Prelungire — 279€ (3 января 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Abonament Complex 6 luni — 119€ (2 декабря 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 140€ (4 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (7 уник. продуктов).<br>Провал в активности ~<b>17 мес.</b><br>В 2025: очень активна на бесплатных (19 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>13</td>
+      <td>Coteneanu ANDREEA</td>
+      <td class="email-cell">coteneanu17@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">944,00€</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">107</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>7</b> платных заказов на <b>944,00€</b>.<br>До 2025: 2 платных покупок на 128€ (2020).<br><b>2025 год</b> — 4 платн. на 537€:<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - VIP — 199€ (27 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Bikini Body 2025» - PRO — 69€ (1 июня 2025)<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED — 170€ (2 сентября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>57 мес.</b><br>В 2025: очень активна на бесплатных (60 регистраций).<br>После NB: Abonament UNLIMITED - Metabolic Reset 2026.</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td>14</td>
+      <td>Rosu rosu rosu Ionelia</td>
+      <td class="email-cell">ioneliarosu1@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">937,00€</td>
+      <td class="num-cell">11</td>
+      <td class="num-cell">90</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Мультипокупатель / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="1" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>11</b> платных заказов на <b>937,00€</b>.<br><b>2025 год</b> — 10 платн. на 838€:<br>&nbsp;&nbsp;• Abonament în Rate Premium — 39€ (5 апреля 2025)<br>&nbsp;&nbsp;• Abonament Lunar - Premium — 39€ (30 апреля 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 219€ (6 мая 2025)<br>&nbsp;&nbsp;• Abonament START Lifetime 4 rate — 60€ (19 мая 2025)<br>&nbsp;&nbsp;• Abonament 12 luni Complex - Achitare în 2 rate  (Rata nr.2) — 81€ (7 июля 2025)<br>&nbsp;&nbsp;• Abonament START Lifetime 4 rate — 60€ (9 июля 2025)<br>&nbsp;&nbsp;• Beauty Lab  - Acces Lifetime — 110€ (16 июля 2025)<br>&nbsp;&nbsp;• Abonament START Lifetime 4 rate — 60€ (12 августа 2025)<br>&nbsp;&nbsp;• Abonament START Lifetime 4 rate — 60€ (15 сентября 2025)<br>&nbsp;&nbsp;• Beauty Lab  - Acces Lifetime — 110€ (10 октября 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>В 2025: очень активна на бесплатных (62 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>15</td>
+      <td>Doina Luca</td>
+      <td class="email-cell">doinaluca1990@gmail.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">897,00€</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">141</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>6</b> платных заказов на <b>897,00€</b>.<br>До 2025: 2 платных покупок на 448€ (2023, 2024).<br><b>2025 год</b> — 4 платн. на 449€:<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 30€ (1 мая 2025)<br>&nbsp;&nbsp;• Abonament- 12 luni UNLIMITED 2 rate — 160€ (3 августа 2025)<br>&nbsp;&nbsp;• Abonament- 12 luni UNLIMITED 2 rate — 160€ (3 сентября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (28 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>18 мес.</b><br>В 2025: очень активна на бесплатных (65 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>16</td>
+      <td>Ela Oprisescu</td>
+      <td class="email-cell">alexacristina30@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">844,99€</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">38</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2020</b>. Всего <b>6</b> платных заказов на <b>844,99€</b>.<br>До 2025: 2 платных покупок на 258€ (2020).<br><b>2025 год</b> — 4 платн. на 587€:<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - VIP — 199€ (30 марта 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (8 августа 2025)<br>&nbsp;&nbsp;• Live &quot;Redescoperă frumusețea și vitalitatea la orice vârstă&quot; — 10€ (24 августа 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>Провал в активности ~<b>58 мес.</b><br>В 2025: очень активна на бесплатных (18 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>17</td>
+      <td>Tatiana Costin</td>
+      <td class="email-cell">tatianacostin99@gmail.com</td>
+      <td>США</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">844,99€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">34</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2022</b>. Всего <b>8</b> платных заказов на <b>844,99€</b>.<br>До 2025: 5 платных покупок на 518€ (2022, 2023).<br><b>2025 год</b> — 3 платн. на 327€:<br>&nbsp;&nbsp;• Abonament 12 luni Complex + Tehnica de Masaj Facial Anti-Age — 159€ (24 марта 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br>&nbsp;&nbsp;• Metabolic Reset 2026 - Upgrade PRO — 69€ (24 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (6 уник. продуктов).<br>Провал в активности ~<b>25 мес.</b><br>В 2025: активна на бесплатных (5 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>18</td>
+      <td>Anca Pobega</td>
+      <td class="email-cell">pobanca@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">824,00€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">42</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Лояльный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★★☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Лояльный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>8</b> платных заказов на <b>824,00€</b>.<br>До 2025: 1 платных покупок на 99€ (2024).<br><b>2025 год</b> — 7 платн. на 725€:<br>&nbsp;&nbsp;• Postură și Abdomen 2025 - VIP — 159€ (26 февраля 2025)<br>&nbsp;&nbsp;• Meditație audio „Depistarea barierelor” — 20€ (12 марта 2025)<br>&nbsp;&nbsp;• 3 antrenamente cu rutina de dimineață — 30€ (12 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - upgrade PRO — 69€ (27 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Bikini Body 2025» - upgrade PRO — 69€ (3 июня 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED,Prelungire Abonament - UNLIMITED (1 zi) x 15 — 279€ (11 августа 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>Провал в активности ~<b>6 мес.</b><br>В 2025: очень активна на бесплатных (20 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>19</td>
+      <td>Laura Izabela Arnaut Laura</td>
+      <td class="email-cell">arnautlaura@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">737,00€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">77</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>8</b> платных заказов на <b>737,00€</b>.<br><b>2025 год</b> — 6 платн. на 509€:<br>&nbsp;&nbsp;• Abonament  START 3 luni — 63€ (4 февраля 2025)<br>&nbsp;&nbsp;• Înregistrarea video a unei sesiuni cu cosmetologul — 10€ (16 марта 2025)<br>&nbsp;&nbsp;• Abonament 3 luni Premium - Achitare integrală,Bonus Summer Sale 2025 - Abonament Premium (3 luni) — 89€ (30 апреля 2025)<br>&nbsp;&nbsp;• Curs «Abdomen Plat 2025» - PRO — 89€ (31 июля 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 3 rate — 129€ (6 ноября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 3 rate — 129€ (7 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 3 rate — 129€ (7 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>В 2025: очень активна на бесплатных (54 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>20</td>
+      <td>Elisa Sherif</td>
+      <td class="email-cell">ellys_beth@yahoo.com</td>
+      <td>Германия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">652,00€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">116</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>8</b> платных заказов на <b>652,00€</b>.<br>До 2025: 4 платных покупок на 229€ (2024).<br><b>2025 год</b> — 3 платн. на 324€:<br>&nbsp;&nbsp;• 5 zile Total Body — 45€ (2 марта 2025)<br>&nbsp;&nbsp;• Curs 60 de zile «Bikini Body 2025» - Basic — 49€ (2 июня 2025)<br>&nbsp;&nbsp;• Abonament 12 luni Premium (+2 luni, Сadou cursul  PRO) — 230€ (12 июня 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>7 мес.</b><br>В 2025: очень активна на бесплатных (74 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>21</td>
+      <td>Tania Dot</td>
+      <td class="email-cell">bondaras.bondaras@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">651,00€</td>
+      <td class="num-cell">9</td>
+      <td class="num-cell">55</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2022</b>. Всего <b>9</b> платных заказов на <b>651,00€</b>.<br>До 2025: 4 платных покупок на 156€ (2022, 2023).<br><b>2025 год</b> — 5 платн. на 495€:<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED 4 rate — 99€ (9 сентября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 4 rate — 99€ (9 октября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 4 rate — 99€ (9 ноября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED - 4 rate — 99€ (9 декабря 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>Провал в активности ~<b>30 мес.</b><br>В 2025: очень активна на бесплатных (28 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>22</td>
+      <td>Alina &quot;&quot;</td>
+      <td class="email-cell">alina_vaslui@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">636,00€</td>
+      <td class="num-cell">5</td>
+      <td class="num-cell">46</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="type-badge">Активный клиент</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>5</b> платных заказов на <b>636,00€</b>.<br><b>2025 год</b> — 5 платн. на 636€:<br>&nbsp;&nbsp;• Abonament  START 3 luni — 63€ (24 июля 2025)<br>&nbsp;&nbsp;• Abonament START 12 luni — 86€ (6 августа 2025)<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - Basic — 109€ (5 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (28 декабря 2025)<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (28 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (1 уник. продуктов).<br>В 2025: очень активна на бесплатных (35 регистраций).<br>Имеет абонемент (<b>3 luni la 12 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>23</td>
+      <td>Olga Banditka</td>
+      <td class="email-cell">oli4ka.92.92@mail.ru</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">625,00€</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">103</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2020</b>. Всего <b>6</b> платных заказов на <b>625,00€</b>.<br>До 2025: 3 платных покупок на 226€ (2020).<br><b>2025 год</b> — 3 платн. на 399€:<br>&nbsp;&nbsp;• Abonament- 12 luni UNLIMITED 2 rate — 150€ (8 октября 2025)<br>&nbsp;&nbsp;• Abonament- 12 luni UNLIMITED 2 rate — 150€ (1 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>Провал в активности ~<b>66 мес.</b><br>В 2025: очень активна на бесплатных (23 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>24</td>
+      <td>Circiumaru &quot;&quot;</td>
+      <td class="email-cell">georgianamzulescu25@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">577,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">50</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>577,00€</b>.<br><b>2025 год</b> — 3 платн. на 577€:<br>&nbsp;&nbsp;• Abonament START Lifetime — 199€ (20 сентября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED — 279€ (12 октября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: очень активна на бесплатных (38 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>25</td>
+      <td>Adelina Simerea</td>
+      <td class="email-cell">adelina_sim@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">565,00€</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">71</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>6</b> платных заказов на <b>565,00€</b>.<br>До 2025: 4 платных покупок на 317€ (2023, 2024).<br><b>2025 год</b> — 2 платн. на 248€:<br>&nbsp;&nbsp;• Abonament 6 luni Premium - Achitare integrală Prelungire — 149€ (5 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (7 уник. продуктов).<br>Провал в активности ~<b>17 мес.</b><br>В 2025: активна на бесплатных (10 регистраций).<br>Имеет абонемент (<b>Curs Sezonier la 6 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>26</td>
+      <td>Beatrice &quot;&quot;</td>
+      <td class="email-cell">pelteabeatrice@yahoo.com</td>
+      <td>Канада</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">547,00€</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">50</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>4</b> платных заказов на <b>547,00€</b>.<br><b>2025 год</b> — 3 платн. на 448€:<br>&nbsp;&nbsp;• Abonament START 12 luni 3 rate — 60€ (13 сентября 2025)<br>&nbsp;&nbsp;• 12 luni UNLIMITED — 289€ (8 октября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Metabolic Detox - Pachet Optim - 2026 — 99€ (24 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (2 уник. продуктов).<br>В 2025: очень активна на бесплатных (34 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="VIP рассрочка 2" data-multi="0" data-antiage="1">
+      <td>27</td>
+      <td>Zoescu Ioana Zoescu</td>
+      <td class="email-cell">ioana.zoescu@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-vip">VIP рассрочка 2</span></td>
+      <td class="num-cell">520,00€</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">21</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="VIP рассрочка 2" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>2</b> платных заказов на <b>520,00€</b>.<br><b>2025 год</b> — 1 платн. на 260€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - VIP - 2 rate — 260€ (20 декабря 2025)<br><b>Тариф NB 2026: VIP рассрочка 2 (260€×2)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>28</td>
+      <td>Violeta &quot;&quot;</td>
+      <td class="email-cell">violeta.dobarceanu@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">517,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">17</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>517,00€</b>.<br><b>2025 год</b> — 1 платн. на 349€:<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED — 349€ (26 августа 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (2 уник. продуктов).<br>Провал в активности ~<b>5 мес.</b><br>В 2025: активна на бесплатных (10 регистраций).<br>Имеет абонемент (<b>Curs Sezonier la 12 luni</b>).<br>После NB: Metabolic Detox - Pachet Start - 2026.</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>29</td>
+      <td>Liliana Boros</td>
+      <td class="email-cell">lilianakeva17@gmail.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">499,98€</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">139</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>7</b> платных заказов на <b>499,98€</b>.<br>До 2025: 3 платных покупок на 259€ (2020, 2021, 2022).<br><b>2025 год</b> — 2 платн. на 79€:<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (24 февраля 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Abonament Complex 3 luni — 69€ (3 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>Провал в активности ~<b>37 мес.</b><br>В 2025: очень активна на бесплатных (60 регистраций).<br>После NB: Abonament  START 3 luni.</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>30</td>
+      <td>Zina Samson</td>
+      <td class="email-cell">zina.samson@gmail.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">457,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">77</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2021</b>. Всего <b>3</b> платных заказов на <b>457,00€</b>.<br>До 2025: 1 платных покупок на 79€ (2021).<br><b>2025 год</b> — 1 платн. на 279€:<br>&nbsp;&nbsp;• Prelungire Abonament - 12 luni UNLIMITED — 279€ (14 сентября 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>53 мес.</b><br>В 2025: очень активна на бесплатных (52 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>31</td>
+      <td>BIANCA Ovanescu</td>
+      <td class="email-cell">biancavenig2019@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">457,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">57</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="type-badge">Активный клиент</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>457,00€</b>.<br><b>2025 год</b> — 3 платн. на 457€:<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED 2 rate — 199€ (4 сентября 2025)<br>&nbsp;&nbsp;• Renașterea 35+ - 12 luni UNLIMITED 2 rate — 159€ (6 октября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (28 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (1 уник. продуктов).<br>В 2025: очень активна на бесплатных (46 регистраций).<br>Имеет абонемент (<b>Lunar la Curs Sezonier</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>32</td>
+      <td>Aurica Cebotari</td>
+      <td class="email-cell">cebotariau@yahoo.com</td>
+      <td>Великобритания</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">448,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">68</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>448,00€</b>.<br>До 2025: 2 платных покупок на 349€ (2024).<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (7 уник. продуктов).<br>Провал в активности ~<b>22 мес.</b><br>В 2025: очень активна на бесплатных (27 регистраций).<br>Имеет абонемент (<b>Lunar la 12 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>33</td>
+      <td>Ana &quot;&quot;</td>
+      <td class="email-cell">zgirvaciana90@gmail.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">448,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">48</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>448,00€</b>.<br><b>2025 год</b> — 3 платн. на 448€:<br>&nbsp;&nbsp;• Curs 60 de zile «Anticelulitic Booster 2025» - PRO — 139€ (3 апреля 2025)<br>&nbsp;&nbsp;• Abonament 12 luni Premium - Achitare integrală — 210€ (7 мая 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>Провал в активности ~<b>7 мес.</b><br>В 2025: очень активна на бесплатных (39 регистраций).<br>Имеет абонемент (<b>Curs Sezonier la 12 luni</b>).</div>
+      </td>
+    </tr>
+    <tr data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>34</td>
+      <td>Brestoiu Mariana</td>
+      <td class="email-cell">mariana_brestoiu@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">407,99€</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">36</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Активный клиент</span></td>
+      <td><span class="stars">★★★☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Активный клиент" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>4</b> платных заказов на <b>407,99€</b>.<br><b>2025 год</b> — 3 платн. на 309€:<br>&nbsp;&nbsp;• Webinar – Cum scapi de celulită în condiții de casă (05.11) - VIP — 10€ (31 октября 2025)<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - PRO — 139€ (8 ноября 2025)<br>&nbsp;&nbsp;• Black Friday 2025 -  Abonament UNLIMITED 12 luni — 160€ (29 ноября 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (2 уник. продуктов).<br>В 2025: очень активна на бесплатных (24 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>35</td>
+      <td>Gabriela Simion</td>
+      <td class="email-cell">lita_1977@yahoo.es</td>
+      <td>Испания</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">78</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>2</b> платных заказов на <b>398,00€</b>.<br><b>2025 год</b> — 1 платн. на 299€:<br>&nbsp;&nbsp;• Abonament - 12 luni UNLIMITED — 299€ (31 июля 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (10 уник. продуктов).<br>Провал в активности ~<b>5 мес.</b><br>В 2025: очень активна на бесплатных (26 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>36</td>
+      <td>Cristina Turba</td>
+      <td class="email-cell">turba.cristina@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">39</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>3</b> платных заказов на <b>398,00€</b>.<br><b>2025 год</b> — 3 платн. на 398€:<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - PRO — 139€ (10 ноября 2025)<br>&nbsp;&nbsp;• Black Friday 2025 -  Abonament UNLIMITED 12 luni — 160€ (6 декабря 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: очень активна на бесплатных (18 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>37</td>
+      <td>Raluca Neagu</td>
+      <td class="email-cell">raluca.neagu@myyahoo.com</td>
+      <td>США</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">43</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>3</b> платных заказов на <b>398,00€</b>.<br><b>2025 год</b> — 3 платн. на 398€:<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - PRO - Special Price — 119€ (8 ноября 2025)<br>&nbsp;&nbsp;• Black Friday 2025 -  Abonament UNLIMITED 12 luni — 180€ (29 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (21 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: очень активна на бесплатных (27 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>38</td>
+      <td>Dana DANA</td>
+      <td class="email-cell">postescudana72@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">367,00€</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">50</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2021</b>. Всего <b>4</b> платных заказов на <b>367,00€</b>.<br>До 2025: 3 платных покупок на 268€ (2022, 2024).<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (7 уник. продуктов).<br>Провал в активности ~<b>21 мес.</b><br>В 2025: активна на бесплатных (8 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="Express" data-multi="0" data-antiage="1">
+      <td>39</td>
+      <td>Sirbu &quot;&quot;</td>
+      <td class="email-cell">sirbupetria05@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-express">Express</span></td>
+      <td class="num-cell">319,98€</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">43</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="Express" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>6</b> платных заказов на <b>319,98€</b>.<br><b>2025 год</b> — 5 платн. на 310€:<br>&nbsp;&nbsp;• Abonament  START 3 luni — 63€ (4 октября 2025)<br>&nbsp;&nbsp;• Webinar – Cum scapi de celulită în condiții de casă (05.11) - VIP — 10€ (25 октября 2025)<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - Basic — 109€ (5 ноября 2025)<br>&nbsp;&nbsp;• Black Friday 2025 - Abonament Complex 3 luni — 69€ (3 декабря 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - Express — 59€ (19 декабря 2025)<br><b>Тариф NB 2026: Express (59€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>В 2025: очень активна на бесплатных (23 регистраций).<br>После NB: WL Antrenament Postura 2026 • VIP.</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>40</td>
+      <td>Dora</td>
+      <td class="email-cell">doratudor7@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">298,00€</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">61</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2023</b>. Всего <b>2</b> платных заказов на <b>298,00€</b>.<br><b>2025 год</b> — 2 платн. на 298€:<br>&nbsp;&nbsp;• Abonament START Lifetime — 199€ (8 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: очень активна на бесплатных (42 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>41</td>
+      <td>Giursa ㅤ</td>
+      <td class="email-cell">giursagheorghe@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">297,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">147</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>3</b> платных заказов на <b>297,00€</b>.<br>До 2025: 2 платных покупок на 198€ (2024).<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (11 уник. продуктов).<br>Провал в активности ~<b>14 мес.</b><br>В 2025: очень активна на бесплатных (71 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>42</td>
+      <td>Maria-Victoria Ursu</td>
+      <td class="email-cell">mariauv34@yahoo.com</td>
+      <td>N/A</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">251,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">17</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2021</b>. Всего <b>3</b> платных заказов на <b>251,00€</b>.<br><b>2025 год</b> — 2 платн. на 162€:<br>&nbsp;&nbsp;• Abonament  START 3 luni — 63€ (5 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• Abonament 3 luni Premium - Achitare integrală Prelungire — 89€ (30 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>В 2025: активна на бесплатных (6 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>43</td>
+      <td>Elena Tanțau</td>
+      <td class="email-cell">tataruelena05@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">239,97€</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">122</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>8</b> платных заказов на <b>239,97€</b>.<br>До 2025: 4 платных покупок на 62€ (2024).<br><b>2025 год</b> — 3 платн. на 168€:<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (14 февраля 2025)<br>&nbsp;&nbsp;• Curs «Abdomen Plat 2025» - Basic — 59€ (10 августа 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• AW Ghid: Abdomen Plat — VIP (MR 2026) — 10€ (11 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (9 уник. продуктов).<br>Провал в активности ~<b>6 мес.</b><br>В 2025: очень активна на бесплатных (63 регистраций).<br>Имеет <b>подписка Stripe</b>.</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>44</td>
+      <td>Dumitru Elena Alina</td>
+      <td class="email-cell">alinar35@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">238,00€</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">38</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>2</b> платных заказов на <b>238,00€</b>.<br><b>2025 год</b> — 2 платн. на 238€:<br>&nbsp;&nbsp;• Curs &quot;Anticelulitic Booster 2.0&quot; - PRO — 139€ (12 ноября 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: очень активна на бесплатных (23 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="VIP рассрочка 3" data-multi="0" data-antiage="1">
+      <td>45</td>
+      <td>Daniela Daniela</td>
+      <td class="email-cell">dr.mihailescudaniela@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-vip">VIP рассрочка 3</span></td>
+      <td class="num-cell">175,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">63</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="VIP рассрочка 3" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>1</b> платных заказов на <b>175,00€</b>.<br><b>Тариф NB 2026: VIP рассрочка 3 (175€×3)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 09.01 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).<br>В 2025: очень активна на бесплатных (37 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>46</td>
+      <td>Dana Dana</td>
+      <td class="email-cell">danafranka1@gmail.com</td>
+      <td>Германия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">173,00€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">93</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Развивающийся / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★★☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Развивающийся" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2021</b>. Всего <b>3</b> платных заказов на <b>173,00€</b>.<br>До 2025: 1 платных покупок на 62€ (2021).<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (30 декабря 2025)<br>Перед NB 2026:<br>&nbsp;&nbsp;• AW Ghid: Abdomen Plat — VIP (MR 2026) — 12€ (7 января 2026)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (13 уник. продуктов).<br>Провал в активности ~<b>48 мес.</b><br>В 2025: очень активна на бесплатных (30 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>47</td>
+      <td>Mirela Mirela</td>
+      <td class="email-cell">mirela1313@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">118,98€</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">53</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>3</b> платных заказов на <b>118,98€</b>.<br><b>2025 год</b> — 3 платн. на 119€:<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (14 февраля 2025)<br>&nbsp;&nbsp;• Sprint de 7-zile «Minus 3 kg până la Revelion» VIP — 10€ (13 декабря 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (6 уник. продуктов).<br>Провал в активности ~<b>10 мес.</b><br>В 2025: очень активна на бесплатных (31 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>48</td>
+      <td>Gina Alexe Gina</td>
+      <td class="email-cell">alexegina@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">108,99€</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">12</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>2</b> платных заказов на <b>108,99€</b>.<br><b>2025 год</b> — 2 платн. на 109€:<br>&nbsp;&nbsp;• Provocarea de 5 zile Body Revolution Tarif VIP - 24 februarie — 10€ (17 февраля 2025)<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>Провал в активности ~<b>10 мес.</b><br>В 2025: активна на бесплатных (6 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>49</td>
+      <td>Mariana</td>
+      <td class="email-cell">marianaburduja7@gmail.com</td>
+      <td>Италия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">104,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">10</td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="type-badge">Новичок</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>1</b> платных заказов на <b>104,00€</b>.<br><b>2025 год</b> — 1 платн. на 104€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 104€ (27 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br><b>Прямая покупка</b> без WL/вебинаров.</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>50</td>
+      <td>Camelia A Elena</td>
+      <td class="email-cell">elena_andronic81@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">11</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2020</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>51</td>
+      <td>Loredana</td>
+      <td class="email-cell">loredanamihaela82@gmail.com</td>
+      <td>Германия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">56</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>В 2025: активна на бесплатных (5 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>52</td>
+      <td>Christina Cristina</td>
+      <td class="email-cell">cristimisnei@gmail.com</td>
+      <td>США</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">6</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (29 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (3 уник. продуктов).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>53</td>
+      <td>Aliona</td>
+      <td class="email-cell">aliona.rusu04@gmail.com</td>
+      <td>Германия</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">56</td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2021</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>Веб 18.12 → Веб 20.12 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>В 2025: очень активна на бесплатных (25 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>54</td>
+      <td>Magda</td>
+      <td class="email-cell">office@profdesmob.ro</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">64</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2024</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (19 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).<br>В 2025: очень активна на бесплатных (24 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>55</td>
+      <td>Muntean Ioana Maria</td>
+      <td class="email-cell">ioanamariamuntean@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">15</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (18 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (4 уник. продуктов).<br>В 2025: активна на бесплатных (5 регистраций).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td>56</td>
+      <td>Elena-Mihaela Comșa</td>
+      <td class="email-cell">helenm.comsa@gmail.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">16</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок / Anti-Age энтузиаст</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="1">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (20 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 18.12 → Веб 20.12 → Веб 09.01 → NB Live → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (5 уник. продуктов).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>57</td>
+      <td>Corina Popa</td>
+      <td class="email-cell">popacorina1991@gmail.com</td>
+      <td>США</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">3</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="type-badge">Новичок</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2025</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>2025 год</b> — 1 платн. на 99€:<br>&nbsp;&nbsp;• Natural Beauty 2026 - PRO — 99€ (24 декабря 2025)<br><b>Тариф NB 2026: PRO (99€)</b>.<br>Путь: <b>WL (16.12) → Веб 20.12 → Покупка</b>.<br>Интерес к <b>Anti-Age</b> (2 уник. продуктов).</div>
+      </td>
+    </tr>
+    <tr data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td>58</td>
+      <td>Raluca</td>
+      <td class="email-cell">raluca_radoi@yahoo.com</td>
+      <td>Румыния</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1</td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="type-badge">Новичок</span></td>
+      <td><span class="stars">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="comment-row" data-type="Новичок" data-tariff="PRO" data-multi="0" data-antiage="0">
+      <td colspan="12">
+        <div class="comment-box">В базе с <b>2026</b>. Всего <b>1</b> платных заказов на <b>99,00€</b>.<br><b>Тариф NB 2026: PRO (99€)</b>.<br><b>Прямая покупка</b> без WL/вебинаров.</div>
+      </td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+    
+  <section id="funnel">
+    <h2>3. Анализ воронки продаж</h2>
+    <div class="note">
+      <strong>Примечание:</strong> Воронка отслеживает путь от WL (листа ожидания, вебинар 16.12.2025)
+      через серию вебинаров (18.12, 20.12, 09.01) и NB Live до покупки.
+      Определение: WL — заказ с &laquo;Webinar cu Daria Goroșenco – 16.12.2025&raquo;;
+      Вебинары — заказы с &laquo;Present - Webinar cu Daria Goroșenco – [дата]&raquo;;
+      NB Live — &laquo;Present - Live înainte de start Natural Beauty - 11.10.2026&raquo;.
+    </div>
+
+    <h3>Визуализация воронки</h3>
+    <div class="funnel">
+      <div class="funnel-step" style="width:94.82758620689656%; background:#9b2948;">
+        <span class="funnel-label">WL (16.12.2025)</span>
+        <span class="funnel-count">55</span>
+      </div>
+      <div class="funnel-step" style="width:81.03448275862068%; background:#b8476a;">
+        <span class="funnel-label">Вебинар 18.12</span>
+        <span class="funnel-count">47</span>
+      </div>
+      <div class="funnel-step" style="width:51.724137931034484%; background:#c96585;">
+        <span class="funnel-label">Вебинар 20.12</span>
+        <span class="funnel-count">30</span>
+      </div>
+      <div class="funnel-step" style="width:62.06896551724138%; background:#d98da5;">
+        <span class="funnel-label">Вебинар 09.01</span>
+        <span class="funnel-count">36</span>
+      </div>
+      <div class="funnel-step" style="width:70.6896551724138%; background:#e5a8bc;">
+        <span class="funnel-label">NB Live (11.10)</span>
+        <span class="funnel-count">41</span>
+      </div>
+      <div class="funnel-step" style="width:100%; background:#28a745;">
+        <span class="funnel-label">Покупка NB 2026</span>
+        <span class="funnel-count">58</span>
+      </div></div>
+
+    <h3>Детальная таблица: WL и вебинары по покупателям</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>WL 16.12</th>
+            <th>Веб 18.12</th>
+            <th>Веб 20.12</th>
+            <th>Веб 09.01</th>
+            <th>NB Live</th>
+            <th>Тариф</th>
+            <th>LTV (€)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td>1</td>
+      <td>Nina Gidei</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">2 406,99€</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Gina Gina Dragomanu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">2 093,00€</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Inga Inga</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 955,00€</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Roxana Roxana Croitoru</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 701,98€</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Ana Mercioiu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-express">Express</span></td>
+      <td class="num-cell">1 649,99€</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Daniela Plescan</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 598,00€</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Loredana Loredana</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 543,00€</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Cerasela Lung</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 438,99€</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Maria Nica</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-vip">VIP рассрочка 3</span></td>
+      <td class="num-cell">1 346,92€</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Viorica Cernat</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 138,00€</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Elena Luminița  Marinescu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 085,00€</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Carmen Jacab-Anton Carmen</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">1 024,00€</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Coteneanu ANDREEA</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">944,00€</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Rosu rosu rosu Ionelia</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">937,00€</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Doina Luca</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">897,00€</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Ela Oprisescu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">844,99€</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Tatiana Costin</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">844,99€</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Anca Pobega</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">824,00€</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Laura Izabela Arnaut Laura</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">737,00€</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Elisa Sherif</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">652,00€</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Tania Dot</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">651,00€</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Alina &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">636,00€</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>Olga Banditka</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">625,00€</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>Circiumaru &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">577,00€</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Adelina Simerea</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">565,00€</td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>Beatrice &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">547,00€</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>Zoescu Ioana Zoescu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-vip">VIP рассрочка 2</span></td>
+      <td class="num-cell">520,00€</td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>Violeta &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">517,00€</td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>Liliana Boros</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">499,98€</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>Zina Samson</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">457,00€</td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>BIANCA Ovanescu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">457,00€</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>Aurica Cebotari</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">448,00€</td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>Ana &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">448,00€</td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>Brestoiu Mariana</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">407,99€</td>
+    </tr>
+    <tr>
+      <td>35</td>
+      <td>Gabriela Simion</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>Cristina Turba</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+    </tr>
+    <tr>
+      <td>37</td>
+      <td>Raluca Neagu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">398,00€</td>
+    </tr>
+    <tr>
+      <td>38</td>
+      <td>Dana DANA</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">367,00€</td>
+    </tr>
+    <tr>
+      <td>39</td>
+      <td>Sirbu &quot;&quot;</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-express">Express</span></td>
+      <td class="num-cell">319,98€</td>
+    </tr>
+    <tr>
+      <td>40</td>
+      <td>Dora</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">298,00€</td>
+    </tr>
+    <tr>
+      <td>41</td>
+      <td>Giursa ㅤ</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">297,00€</td>
+    </tr>
+    <tr>
+      <td>42</td>
+      <td>Maria-Victoria Ursu</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">251,00€</td>
+    </tr>
+    <tr>
+      <td>43</td>
+      <td>Elena Tanțau</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">239,97€</td>
+    </tr>
+    <tr>
+      <td>44</td>
+      <td>Dumitru Elena Alina</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">238,00€</td>
+    </tr>
+    <tr>
+      <td>45</td>
+      <td>Daniela Daniela</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-vip">VIP рассрочка 3</span></td>
+      <td class="num-cell">175,00€</td>
+    </tr>
+    <tr>
+      <td>46</td>
+      <td>Dana Dana</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">173,00€</td>
+    </tr>
+    <tr>
+      <td>47</td>
+      <td>Mirela Mirela</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">118,98€</td>
+    </tr>
+    <tr>
+      <td>48</td>
+      <td>Gina Alexe Gina</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">108,99€</td>
+    </tr>
+    <tr>
+      <td>49</td>
+      <td>Camelia A Elena</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>50</td>
+      <td>Loredana</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>51</td>
+      <td>Christina Cristina</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>52</td>
+      <td>Aliona</td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>53</td>
+      <td>Magda</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>54</td>
+      <td>Muntean Ioana Maria</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>55</td>
+      <td>Elena-Mihaela Comșa</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+    <tr>
+      <td>56</td>
+      <td>Corina Popa</td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#28a745;font-weight:bold;">Да</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span style="color:#999;">Нет</span></td>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">99,00€</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+    
+  <section id="tariffs">
+    <h2>4. Сегментация по тарифам и LTV</h2>
+    <div class="note">
+      <strong>Примечание:</strong> Тариф определяется по заказам с &laquo;Natural Beauty 2026&raquo; в поле &laquo;Comandă Detalii&raquo;
+      со статусом &laquo;Finalizat&raquo;. Технические заказы (содержащие &laquo;tech&raquo;) исключены.
+      Цены: Express — 59€, PRO — 99€, VIP — 499€, VIP рассрочка 2 — 260€×2=520€, VIP рассрочка 3 — 175€×3=525€.
+    </div>
+
+    <h3>Распределение по тарифам NB 2026</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Тариф</th>
+            <th>Кол-во</th>
+            <th>Доля</th>
+            <th>Суммарный LTV</th>
+            <th>Средний LTV</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td><span class="badge badge-pro">PRO</span></td>
+      <td class="num-cell">53</td>
+      <td class="num-cell">91.4%</td>
+      <td class="num-cell">33 781,85€</td>
+      <td class="num-cell">637,39€</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-express">Express</span></td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">3.4%</td>
+      <td class="num-cell">1 969,97€</td>
+      <td class="num-cell">984,99€</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-vip">VIP рассрочка 2</span></td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1.7%</td>
+      <td class="num-cell">520,00€</td>
+      <td class="num-cell">520,00€</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-vip">VIP рассрочка 3</span></td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">3.4%</td>
+      <td class="num-cell">1 521,92€</td>
+      <td class="num-cell">760,96€</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+    
+  <section id="patterns">
+    <h2>5. Паттерны и закономерности</h2>
+    <div class="note">
+      <strong>Примечание:</strong> Раздел анализирует распределение поведенческих типов, географию,
+      Anti-Age энтузиастов, держателей абонементов, новичков и источники трафика (UTM).
+    </div>
+
+    <h3>5.1 Распределение поведенческих типов</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Тип</th>
+            <th>Кол-во</th>
+            <th>Доля</th>
+            <th>Суммарный LTV</th>
+            <th>Средний LTV</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td>VIP-клиент</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">12.1%</td>
+      <td class="num-cell">12 947,96€</td>
+      <td class="num-cell">1 849,71€</td>
+    </tr>
+    <tr>
+      <td>Лояльный клиент</td>
+      <td class="num-cell">11</td>
+      <td class="num-cell">19.0%</td>
+      <td class="num-cell">11 324,89€</td>
+      <td class="num-cell">1 029,54€</td>
+    </tr>
+    <tr>
+      <td>Активный клиент</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell">27.6%</td>
+      <td class="num-cell">8 744,97€</td>
+      <td class="num-cell">546,56€</td>
+    </tr>
+    <tr>
+      <td>Развивающийся</td>
+      <td class="num-cell">12</td>
+      <td class="num-cell">20.7%</td>
+      <td class="num-cell">3 552,95€</td>
+      <td class="num-cell">296,08€</td>
+    </tr>
+    <tr>
+      <td>Новичок</td>
+      <td class="num-cell">12</td>
+      <td class="num-cell">20.7%</td>
+      <td class="num-cell">1 222,97€</td>
+      <td class="num-cell">101,91€</td>
+    </tr></tbody>
+      </table>
+    </div>
+
+    <h3>5.2 География покупателей</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Страна</th>
+            <th>Кол-во</th>
+            <th>Доля</th>
+            <th>Суммарный LTV</th>
+            <th>Средний LTV</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td>Румыния</td>
+      <td class="num-cell">33</td>
+      <td class="num-cell">56.9%</td>
+      <td class="num-cell">20 063,79€</td>
+      <td class="num-cell">607,99€</td>
+    </tr>
+    <tr>
+      <td>Италия</td>
+      <td class="num-cell">8</td>
+      <td class="num-cell">13.8%</td>
+      <td class="num-cell">6 012,97€</td>
+      <td class="num-cell">751,62€</td>
+    </tr>
+    <tr>
+      <td>Германия</td>
+      <td class="num-cell">5</td>
+      <td class="num-cell">8.6%</td>
+      <td class="num-cell">2 047,00€</td>
+      <td class="num-cell">409,40€</td>
+    </tr>
+    <tr>
+      <td>США</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">6.9%</td>
+      <td class="num-cell">1 440,99€</td>
+      <td class="num-cell">360,25€</td>
+    </tr>
+    <tr>
+      <td>Великобритания</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">5.2%</td>
+      <td class="num-cell">3 992,99€</td>
+      <td class="num-cell">1 331,00€</td>
+    </tr>
+    <tr>
+      <td>Испания</td>
+      <td class="num-cell">2</td>
+      <td class="num-cell">3.4%</td>
+      <td class="num-cell">1 483,00€</td>
+      <td class="num-cell">741,50€</td>
+    </tr>
+    <tr>
+      <td>Молдова</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1.7%</td>
+      <td class="num-cell">1 955,00€</td>
+      <td class="num-cell">1 955,00€</td>
+    </tr>
+    <tr>
+      <td>Канада</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1.7%</td>
+      <td class="num-cell">547,00€</td>
+      <td class="num-cell">547,00€</td>
+    </tr>
+    <tr>
+      <td>N/A</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1.7%</td>
+      <td class="num-cell">251,00€</td>
+      <td class="num-cell">251,00€</td>
+    </tr></tbody>
+      </table>
+    </div>
+
+    <h3>5.3 Anti-Age энтузиасты</h3>
+    <p>
+      <strong>56</strong> из 58 покупателей имеют хотя бы 1 Anti-Age продукт.
+      <strong>49</strong> покупателей — энтузиасты (≥3 уникальных Anti-Age продуктов),
+      средний LTV энтузиастов — <strong>690,65€</strong>,
+      максимум Anti-Age продуктов у одного покупателя — <strong>13</strong>.
+    </p>
+
+    <h3>5.4 Держатели абонементов / подписок</h3>
+    <p>
+      <strong>15</strong> из 58 покупателей имеют абонемент или подписку (StripeSubID / Upsell).
+      Средний LTV подписчиков — <strong>883,73€</strong>.
+    </p>
+
+    <h3>5.5 Новички (зарегистрированы ≤3 мес. назад)</h3>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Имя</th><th>Дата регистрации</th><th>LTV</th><th>Тариф NB</th></tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td>1</td>
+      <td>Corina Popa</td>
+      <td>2025-12-15</td>
+      <td class="num-cell">99,00€</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raluca</td>
+      <td>2026-01-12</td>
+      <td class="num-cell">99,00€</td>
+      <td><span class="badge badge-pro">PRO</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+
+    <h3>5.6 UTM-источники (из заказа WL 16.12.2025)</h3>
+    <div class="note">
+      <strong>Примечание:</strong> Данные из поля &laquo;utm_source&raquo; заказа WL
+      (&laquo;Webinar cu Daria Goroșenco – 16.12.2025&raquo;).
+      Показывает, через какой канал покупатель попал на WL.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Источник</th>
+            <th>Кол-во</th>
+            <th>Доля</th>
+            <th>Суммарный LTV</th>
+            <th>Средний LTV</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td>email</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell">46.6%</td>
+      <td class="num-cell">21 737,93€</td>
+      <td class="num-cell">805,11€</td>
+    </tr>
+    <tr>
+      <td>wp</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell">27.6%</td>
+      <td class="num-cell">9 063,84€</td>
+      <td class="num-cell">566,49€</td>
+    </tr>
+    <tr>
+      <td>fb</td>
+      <td class="num-cell">6</td>
+      <td class="num-cell">10.3%</td>
+      <td class="num-cell">2 542,97€</td>
+      <td class="num-cell">423,83€</td>
+    </tr>
+    <tr>
+      <td>tg</td>
+      <td class="num-cell">5</td>
+      <td class="num-cell">8.6%</td>
+      <td class="num-cell">4 048,00€</td>
+      <td class="num-cell">809,60€</td>
+    </tr>
+    <tr>
+      <td>(нет WL заказа)</td>
+      <td class="num-cell">3</td>
+      <td class="num-cell">5.2%</td>
+      <td class="num-cell">302,00€</td>
+      <td class="num-cell">100,67€</td>
+    </tr>
+    <tr>
+      <td>(не указан)</td>
+      <td class="num-cell">1</td>
+      <td class="num-cell">1.7%</td>
+      <td class="num-cell">99,00€</td>
+      <td class="num-cell">99,00€</td>
+    </tr></tbody>
+      </table>
+    </div>
+  </section>
+    
+  <section id="conclusions">
+    <h2>6. Стратегические выводы и CRM-рекомендации</h2>
+    <div class="note">
+      <strong>Примечание:</strong> Выводы основаны на комплексном анализе 58 покупателей Natural Beauty 2026,
+      их поведения, LTV, воронки продаж и демографии. Рекомендации ориентированы на увеличение LTV,
+      удержание и повторные продажи.
+    </div>
+
+    <h3>6.1 Ключевые инсайты</h3>
+    <div class="insight-cards">
+
+      <div class="insight-card">
+        <div class="insight-num">1</div>
+        <div class="insight-body">
+          <strong>Доминирование тарифа PRO</strong><br>
+          91.4% покупателей выбрали тариф PRO (99€). Это говорит о ценовой чувствительности аудитории.
+          Лишь 3 покупателей выбрали VIP. Рекомендуется развивать промежуточные тарифы
+          или предлагать апгрейд PRO→VIP со скидкой для повышения среднего чека.
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">2</div>
+        <div class="insight-body">
+          <strong>Ядро аудитории — Румыния</strong><br>
+          56.9% покупателей из Румынии. Вторые рынки — Италия, Германия, Великобритания (диаспора).
+          Рекомендуется усилить маркетинг на Молдову и диаспору в Западной Европе,
+          адаптировать контент и предложения для каждого региона.
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">3</div>
+        <div class="insight-body">
+          <strong>Высокий LTV у лояльных клиентов</strong><br>
+          18 покупателей имеют LTV ≥ 800€ (типы &laquo;Лояльный&raquo; и &laquo;VIP&raquo;).
+          Средний LTV всех покупателей — 651,62€, медиана — 478,49€.
+          Наличие мультипокупателей (≥10 заказов) подтверждает потенциал повторных продаж.
+          Этим клиентам необходимы VIP-привилегии и эксклюзивный контент.
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">4</div>
+        <div class="insight-body">
+          <strong>Anti-Age и Beauty — точка роста</strong><br>
+          49 покупателей квалифицируются как Anti-Age энтузиасты (≥3 уник. продуктов),
+          а интерес к Anti-Age тематике заметен у значительной части аудитории.
+          Natural Beauty 2026 логично дополняет линейку Anti-Age продуктов.
+          Рекомендуется создать кросс-продажный бандл &laquo;NB + Anti-Age курс&raquo; с выгодной ценой.
+        </div>
+      </div>
+
+    </div>
+
+    <h3>6.2 CRM-рекомендации по сегментам</h3>
+
+    <div class="segment-rec">
+      <h4>VIP-клиенты и Лояльные (LTV ≥ 800€)</h4>
+      <ul>
+        <li>Персональный менеджер и приоритетная поддержка</li>
+        <li>Эксклюзивный ранний доступ к новым продуктам</li>
+        <li>Бонусная программа: кэшбэк или скидки на следующую покупку</li>
+        <li>Приглашение в закрытый VIP-клуб с дополнительным контентом</li>
+        <li>Реферальная программа с повышенным вознаграждением</li>
+      </ul>
+    </div>
+
+    <div class="segment-rec">
+      <h4>Активные клиенты (LTV 400–800€)</h4>
+      <ul>
+        <li>Апсейл на абонемент или VIP-тариф со скидкой</li>
+        <li>Персонализированные email-цепочки на основе истории покупок</li>
+        <li>Предложение комплементарных продуктов (Anti-Age, спринты)</li>
+        <li>Приглашение на закрытые вебинары и мастер-классы</li>
+      </ul>
+    </div>
+
+    <div class="segment-rec">
+      <h4>Развивающиеся клиенты (LTV 150–400€)</h4>
+      <ul>
+        <li>Онбординг-серия: помочь получить максимум от текущего продукта</li>
+        <li>Образовательный контент и мотивационные рассылки</li>
+        <li>Предложение спринтов и мини-курсов для вовлечения</li>
+        <li>Триггерные письма при неактивности &gt;30 дней</li>
+      </ul>
+    </div>
+
+    <div class="segment-rec">
+      <h4>Новички (LTV &lt; 150€)</h4>
+      <ul>
+        <li>Тёплый приём: приветственная серия писем с гайдом</li>
+        <li>Бесплатный пробный контент (мини-спринт, гайд по питанию)</li>
+        <li>Промо-предложение на второй продукт в течение 14 дней</li>
+        <li>Сбор обратной связи после первого месяца</li>
+        <li>Вовлечение через сообщество (Telegram, Facebook)</li>
+      </ul>
+    </div>
+
+    <div class="segment-rec">
+      <h4>Anti-Age энтузиасты</h4>
+      <ul>
+        <li>Специализированные подборки Anti-Age продуктов</li>
+        <li>Кросс-продажи: NB + EcoFace / Beauty Lab</li>
+        <li>Персонализированный контент по уходу за кожей</li>
+        <li>Раннее приглашение на запуск новых Anti-Age программ</li>
+      </ul>
+    </div>
+
+    <div class="segment-rec">
+      <h4>Держатели абонементов</h4>
+      <ul>
+        <li>Регулярный чек-ин и поддержка для снижения оттока</li>
+        <li>Эксклюзивный контент для подписчиков</li>
+        <li>Предложение продления со скидкой до окончания абонемента</li>
+        <li>Апгрейд до Lifetime с выгодным предложением</li>
+      </ul>
+    </div>
+
+  </section>
+
+    <div class="footer">
+      <p>CRM-аналитический отчёт Natural Beauty 2026 | Fitness Mama School</p>
+      <p>Сгенерирован автоматически 26.02.2026 | Данные: user_export + deal_export (GetCourse)</p>
+      <p>Методология: LTV = сумма &laquo;Plătit&raquo; по заказам Finalizat/Nu/Plătit&gt;0 | Типы по LTV | Воронка по &laquo;Comandă Detalii&raquo;</p>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var activeType = 'all';
+    var activeTariff = 'all';
+    var table = document.getElementById('behavioral-table');
+    if (!table) return;
+    var rows = table.querySelectorAll('tbody tr:not(.comment-row)');
+    var commentRows = table.querySelectorAll('tbody tr.comment-row');
+    var countEl = document.getElementById('filter-count');
+    var total = rows.length;
+
+    function applyFilters() {
+      var shown = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var cr = commentRows[i];
+        var t = r.getAttribute('data-type');
+        var tf = r.getAttribute('data-tariff');
+        var multi = r.getAttribute('data-multi');
+        var aa = r.getAttribute('data-antiage');
+        var showType = activeType === 'all' ||
+                       activeType === t ||
+                       (activeType === 'multi' && multi === '1') ||
+                       (activeType === 'antiage' && aa === '1');
+        var showTariff = activeTariff === 'all' || activeTariff === tf;
+        if (showType && showTariff) {
+          r.style.display = '';
+          if (cr) cr.style.display = '';
+          shown++;
+        } else {
+          r.style.display = 'none';
+          if (cr) cr.style.display = 'none';
+        }
+      }
+      if (countEl) countEl.textContent = 'Показано: ' + shown + ' из ' + total;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeType = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn-tariff').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn-tariff').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeTariff = btn.getAttribute('data-tfilter');
+        applyFilters();
+      });
+    });
+  })();
+  </script>
+  </div>
+</body>
+</html>
